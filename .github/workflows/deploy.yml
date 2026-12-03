@@ -165,6 +165,9 @@ jobs:
       # from shipping, but a missing rebuild token only degrades the sync worker, so the
       # deploy still has to happen without it. wrangler-action runs "secret bulk" without
       # --config, hence workingDirectory instead of --config in the variant that sets it.
+      - name: Verify executable GTM loader
+        run: node scripts/check-gtm.mjs dist '${{ steps.target.outputs.env }}' GTM-PZ4B95L2
+
       - name: Deploy Product Sync Worker (staging, with rebuild token)
         if: steps.target.outputs.env == 'staging' && steps.synctoken.outputs.present == 'true'
         uses: cloudflare/wrangler-action@v3
